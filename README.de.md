@@ -105,4 +105,4 @@ fff-kit 1.1.2: PBKDF2 mit 600.000 Iterationen, Schutz vor Clickjacking.
 
 ## Lizenz
 
-[MIT](LICENSE) © Alexio (Alexandru‑Ionuț Chiuță)
+[Apache-2.0](LICENSE) © Alexio (Alexandru‑Ionuț Chiuță)
