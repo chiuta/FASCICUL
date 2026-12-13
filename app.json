@@ -2,8 +2,8 @@
   "schema": 1,
   "slug": "fascicul",
   "name": "FASCICUL — telefoane ↔ videoproiector",
-  "version": "2.2.4",
-  "updated": "2026-11-30",
+  "version": "2.2.3",
+  "updated": "2026-11-20",
   "description": "FASCICUL: telefoane ↔ videoproiector. Tablă comună cu desen, note, imagini, laser și cameră live, conexiune directă WebRTC în rețeaua locală, fără server terț. Un singur fișier HTML, instalabil.",
   "egress": [
     {
@@ -31,8 +31,8 @@
     "BroadcastChannel"
   ],
   "storageKeys": [],
-  "sizeBytes": 826362,
-  "sha256": "ef6b826ef0df1bb793babf910317300499cb2b311a6414a3cf8f0eb90b57c465",
+  "sizeBytes": 806074,
+  "sha256": "e2a18e0ace2618f9047e61e3c9f8b1e3e082ac89d474937455daa6fd5adb4d3a",
   "csp": {
     "present": true,
     "directives": {
@@ -45,8 +45,7 @@
       "base-uri": "'none'",
       "form-action": "'none'",
       "manifest-src": "'self'",
-      "worker-src": "'self'",
-      "upgrade-insecure-requests": "''"
+      "worker-src": "'self'"
     },
     "scriptInline": "hash",
     "connect": "http: https:"
@@ -86,7 +85,7 @@
     ]
   },
   "kit": {
-    "version": "1.8.2",
+    "version": "1.8.3",
     "modules": [
       "core",
       "store",

@@ -1,5 +1,10 @@
 # Jurnal de modificări — FASCICUL
 
+## Neversionat — 2026-12 (îmbunătățiri)
+
+- Accesibilitate: cardurile «Ecran» și «Telefon» de pe prima pagină erau doar clicabile cu mausul; acum sunt butoane (`role=button`, `tabindex=0`, Enter/Spațiu). Contur vizibil la focalizare pentru butoane, carduri, câmpuri și comenzi. Cele 4 canvasuri (cele 3 coduri QR și tabla) au nume accesibil în 8 limbi.
+- Teste: `tests/a11y-2026-12.test.mjs`.
+
 ## 2.2.4 — 2026-11-30
 
 fff-kit 1.8.2 + fff-texturi 1.2.0: bara de distribuire strânsă implicit pe orice ecran; «Buy Me a Coffee» apare după câteva minute de utilizare activă, fără să acopere alte elemente; contrast garantat (WCAG) pentru textul de pe texturile fractale.
