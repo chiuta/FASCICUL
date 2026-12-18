@@ -9,5 +9,5 @@
     "start": "node fascicul-releu.js",
     "test:relay": "node test/relay.test.js"
   },
-  "engines": { "node": ">=16" }
+  "engines": { "node": ">=24" }
 }
