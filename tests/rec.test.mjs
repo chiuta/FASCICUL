@@ -19,6 +19,7 @@ await page.click("#goHost");
 await page.waitForSelector("#board.on");
 await page.evaluate(() => document.querySelectorAll(".modal.on").forEach(m => m.classList.remove("on")));
 await draw(page, [[.2, .3], [.4, .3]]); // înainte de înregistrare: se vede în sămânță
+check("CSP fără upgrade-insecure-requests (releul merge pe http în rețea)", !(await page.getAttribute("meta[http-equiv=Content-Security-Policy]", "content")).includes("upgrade-insecure-requests"));
 check("butonul de înregistrare există", await page.isVisible("#bRec"));
 await page.click("#bRec");
 check("înregistrarea pornește (aria-pressed)", (await page.getAttribute("#bRec", "aria-pressed")) === "true");

@@ -8052,7 +8052,7 @@ dialog.fff-p2p .fff-p2p-warn{background:#3b2f0e;color:#ffe9b0;border-color:#d9a4
 ;(function(){var T=window.FFF&&window.FFF.texturi;if(T&&T.configure)T.configure({"m":"slate","a":1,"seed":7});})();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Xfi2lWpNsue3ofcSa6nKIqNj6Ud5N0Nl6+HJdsYSgNY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-YOXtliafEo00eCEz5wBztZGe8AQywGmkcA1G7T2Ab2A=' 'sha256-MTZjqdVUjV1hsF+JhmCtgeDHYfAsTrG21UtziozQcuk=' 'sha256-eBEF6Xo6xM/aESnhnIxrAM9i2TIx4bIdAdy1AhU3yJA=' 'sha256-tWni3GSh+FAaeZYqQbfqugFldYoR2fOyW+lRMj4SRyk=' 'sha256-YO40Pa9U54kBXfBS8s7ySLVhwIuT7JC9cMSApha5DIk=' 'sha256-SPnJFO7F4DES0QgZq9hwmm0X1xMcoOmRss6sMxiK5oI=' 'sha256-ZNsvdGRObLcnVIGzWJI4LGBdBnx0uiHcD/yt+URNyD0=' 'sha256-oYISwcu9ke0o6TuUMNjPJxQw8w6LC6/kQwqsZ5NKdh0='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob: mediastream:; connect-src http: https:; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Xfi2lWpNsue3ofcSa6nKIqNj6Ud5N0Nl6+HJdsYSgNY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-YOXtliafEo00eCEz5wBztZGe8AQywGmkcA1G7T2Ab2A=' 'sha256-MTZjqdVUjV1hsF+JhmCtgeDHYfAsTrG21UtziozQcuk=' 'sha256-eBEF6Xo6xM/aESnhnIxrAM9i2TIx4bIdAdy1AhU3yJA=' 'sha256-tWni3GSh+FAaeZYqQbfqugFldYoR2fOyW+lRMj4SRyk=' 'sha256-YO40Pa9U54kBXfBS8s7ySLVhwIuT7JC9cMSApha5DIk=' 'sha256-TpivA3knmAf06o3d4i8P0xNfdMe4/SRzovTLIJGxuhw=' 'sha256-ZNsvdGRObLcnVIGzWJI4LGBdBnx0uiHcD/yt+URNyD0=' 'sha256-oYISwcu9ke0o6TuUMNjPJxQw8w6LC6/kQwqsZ5NKdh0='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob: mediastream:; connect-src http: https:; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <meta name="theme-color" content="#0b1020">
 <meta name="description" content="FASCICUL: telefoane ↔ videoproiector. Tablă comună cu desen, note, imagini, laser și cameră live, conexiune directă WebRTC în rețeaua locală, fără server terț. Un singur fișier HTML, instalabil.">
 <meta name="application-version" content="2.3.1">
@@ -8935,6 +8935,7 @@ $('#rpSave').onclick=()=>{if(!REC.ev.length&&!RP.ev.length)return;
 $('#rpLoad').onclick=()=>$('#rpFile').click();
 $('#rpFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   try{if(f.size>30e6)throw 0;const j=JSON.parse(await f.text());if(!j||j.fascicul_rec!==1||!Array.isArray(j.ev))throw 0;
+    if(REC.ev.length&&!REC.saved&&!await ask(T('rec.replace'),{danger:true}))return;
     rpStop();await rpLoadLog(j.ev,j.theme);if(!RP.ev.length)throw 0;REC.ev=RP.ev.map(x=>({t:x.t,m:x.m}));REC.theme=RP.theme;REC.saved=true;
     rpReset();rpAdvance(RP.dur);rpInfo();rpDraw()}catch(err){toast(T('rec.bad'))}};
 /* ---- export PDF (pagini JPEG) ---- */
