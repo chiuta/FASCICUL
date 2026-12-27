@@ -1,5 +1,10 @@
 # Jurnal de modificări — FASCICUL
 
+## 2.3.2 — 2026-12-27
+
+- Repară: releul merge pe adresă de rețea (fără upgrade-insecure-requests); încărcarea cere confirmare
+- fff-kit 1.8.5: bara de zoom nu mai acoperă controale; anularea importului și sincronizarea nu mai pierd date.
+
 ## 2.3.1 — 2026-12-27
 
 - «Șterge datele aplicației» golește acum și istoricul (instantaneele locale): la ștergerea cu reîncărcare, datele șterse rămâneau în „mașina timpului” (fff-kit 1.8.4). Dacă ai șters datele înainte de această versiune, apasă butonul încă o dată.
